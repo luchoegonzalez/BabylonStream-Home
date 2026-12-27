@@ -1,0 +1,24 @@
+# Instalación y estado local
+node_modules/
+server/data/
+server/config.json
+.env
+.env.*
+!.env.example
+tools/local.env
+*.log
+.DS_Store
+out/
+*.zip
+.wrangler/
+*.local
+*.env
+*.pem
+*.key
+*.p12
+*.torrent
+*.sqlite*
+*.bak
+.cache/
+AGENTS.md
+CLAUDE.md

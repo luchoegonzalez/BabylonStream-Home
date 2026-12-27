@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="MainScene" extends="Scene">
+    <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+    <script type="text/brightscript" uri="pkg:/components/utils.brs" />
+    <children>
+        <Rectangle id="bg" width="1920" height="1080" color="0x090908FF" />
+        <Group id="screens" />
+        <Group id="loading" visible="false">
+            <Rectangle width="1920" height="1080" color="0x000000D0" />
+            <Poster translation="[768,122]" width="384" height="209" uri="pkg:/images/wordmark.png" />
+            <BusySpinner id="spinner" translation="[900,380]" />
+            <Label id="loadingText" translation="[160,560]" width="1600" height="300" horizAlign="center" wrap="true" color="0xFFFFFFFF" font="font:MediumSystemFont" />
+            <Label translation="[160,980]" width="1600" horizAlign="center" color="0xBEB3A1FF" font="font:SmallSystemFont" text="Atrás: cancelar" />
+        </Group>
+    </children>
+</component>

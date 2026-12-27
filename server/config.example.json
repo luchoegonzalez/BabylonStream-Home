@@ -1,0 +1,13 @@
+{
+  "port": 8095,
+  "letterboxdUser": "",
+  "subtitleLangs": ["spa", "eng"],
+  "preferredAudioLangs": ["spa", "eng"],
+  "autoSubtitles": true,
+  "autoNext": true,
+  "maxConnections": 50,
+  "prebufferMB": 10,
+  "idleMinutes": 15,
+  "maxSizeGB": 4,
+  "transcode": { "maxHeight": 480, "preset": "ultrafast", "crf": 26 }
+}

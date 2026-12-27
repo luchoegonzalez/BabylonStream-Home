@@ -1,0 +1,1777 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#090908" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/assets/icon.png" />
+    <link rel="icon" href="/assets/icon.png" />
+    <meta name="apple-mobile-web-app-title" content="BabylonStream" />
+    <title>BabylonStream</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #090908;
+        --panel: #1c1915;
+        --ink: #fff8ea;
+        --muted: #bdb4a4;
+        --accent: #ffd262;
+        --line: #393226;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100svh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        padding: env(safe-area-inset-top) 0 calc(95px + env(safe-area-inset-bottom));
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        color: inherit;
+        background: var(--panel);
+        border-radius: 6px;
+        padding: 12px 16px;
+        font-weight: 650;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      header {
+        max-width: 1200px;
+        margin: auto;
+        padding: 19px 20px 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .brand {
+        width: 106px;
+        height: 58px;
+        display: block;
+        mix-blend-mode: screen;
+      }
+      header:before,
+      header:after {
+        content: '';
+        flex: 1;
+        height: 7px;
+        background:
+          linear-gradient(90deg, transparent, #ad8242) 0 center/100% 1px no-repeat,
+          linear-gradient(90deg, transparent, #6d4a21) 0 bottom/100% 1px no-repeat;
+      }
+      header:after {
+        transform: scaleX(-1);
+      }
+      .connection {
+        position: absolute;
+        right: 20px;
+        top: 10px;
+      }
+      header {
+        position: relative;
+        padding: 14px 20px 18px;
+      }
+      #conn {
+        position: absolute;
+        clip-path: inset(50%);
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        white-space: nowrap;
+      }
+      .connection {
+        font-size: 12px;
+        color: var(--muted);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        background: #f0ac77;
+        border-radius: 50%;
+      }
+      .dot.ok {
+        background: var(--accent);
+        box-shadow: 0 0 9px #f8ba4d80;
+      }
+      main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 0 20px;
+      }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        min-height: clamp(340px, 46svh, 480px);
+        display: flex;
+        align-items: end;
+        padding: 23px;
+        background: #1c1813 center 35% / cover;
+        isolation: isolate;
+      }
+      .hero:before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, #070605 0%, #070605dc 24%, #07060548 67%, #07060508);
+        z-index: -1;
+      }
+      .hero h1 {
+        font-size: clamp(33px, 6vw, 62px);
+        line-height: 0.99;
+        letter-spacing: -1.8px;
+        max-width: 700px;
+        margin: 14px 0;
+      }
+      .hero p {
+        color: #e6ddc9;
+        max-width: 530px;
+      }
+      .eyebrow {
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: 1.8px;
+      }
+      .primary {
+        background: var(--accent);
+        color: #211706;
+      }
+      .secondary {
+        background: #30291d;
+      }
+      .row-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 25px 0 12px;
+      }
+      h2 {
+        font-size: 20px;
+        letter-spacing: -0.4px;
+        margin: 0;
+      }
+      .rail {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: clamp(118px, 32vw, 170px);
+        gap: 12px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-width: none;
+        margin-right: -20px;
+        padding-right: 20px;
+        padding-bottom: 8px;
+      }
+      .rail::-webkit-scrollbar {
+        display: none;
+      }
+      .poster {
+        display: flex;
+        flex-direction: column;
+        background: transparent;
+        text-align: left;
+        padding: 0;
+        min-width: 0;
+        scroll-snap-align: start;
+        gap: 6px;
+      }
+      .art {
+        aspect-ratio: 2/3;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(138deg, #30291d, #15130f);
+        border-radius: 6px;
+        overflow: hidden;
+        width: 100%;
+        color: #c5a669;
+        font-size: 22px;
+      }
+      .art img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .poster strong {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100%;
+        font-size: 14px;
+      }
+      .poster small,
+      .muted {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .bottom {
+        position: fixed;
+        z-index: 5;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        background: #100f0def;
+        border-top: 1px solid var(--line);
+        backdrop-filter: blur(18px);
+        padding: 9px 10px calc(9px + env(safe-area-inset-bottom));
+      }
+      .bottom button {
+        width: min(25%, 160px);
+        background: none;
+        color: var(--muted);
+        display: grid;
+        place-items: center;
+        gap: 4px;
+        padding: 8px 0;
+        font-size: 11px;
+      }
+      .bottom button.active {
+        color: var(--accent);
+      }
+      .panel {
+        background: var(--panel);
+        padding: 20px;
+        border-radius: 8px;
+        margin: 14px 0;
+        border: 1px solid var(--line);
+      }
+      .panel h1 {
+        font-size: 31px;
+        margin: 0 0 10px;
+        letter-spacing: -1px;
+      }
+      .panel p {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+      .field {
+        display: grid;
+        gap: 7px;
+        margin: 16px 0;
+      }
+      input,
+      select {
+        background: #100f0d;
+        border: 1px solid #534937;
+        border-radius: 6px;
+        padding: 13px;
+        color: var(--ink);
+        width: 100%;
+        font-size: 16px;
+      }
+      label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      .empty {
+        margin: 24px 0;
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      .error {
+        color: #ffb9ae;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+        gap: 15px;
+      }
+      .overlay {
+        position: fixed;
+        z-index: 10;
+        inset: 0;
+        background: #090908;
+        overflow: auto;
+        padding: calc(12px + env(safe-area-inset-top)) 20px calc(25px + env(safe-area-inset-bottom));
+        display: none;
+      }
+      .overlay.open {
+        display: block;
+      }
+      .sheet {
+        max-width: 900px;
+        margin: auto;
+      }
+      .back {
+        margin-bottom: 14px;
+      }
+      .detail {
+        display: grid;
+        grid-template-columns: 112px 1fr;
+        gap: 16px;
+        align-items: start;
+      }
+      .detail h1 {
+        font-size: clamp(25px, 5vw, 44px);
+        letter-spacing: -1px;
+        margin: 8px 0;
+      }
+      .description {
+        line-height: 1.6;
+        color: #ded5c6;
+      }
+      .sources {
+        display: grid;
+        gap: 9px;
+        margin: 13px 0;
+      }
+      .source {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        text-align: left;
+        display: grid;
+        gap: 7px;
+        padding: 15px;
+      }
+      .source small {
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+      .source b {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+      .pill {
+        display: inline-block;
+        border: 1px solid #81632e;
+        color: var(--accent);
+        padding: 4px 8px;
+        border-radius: 8px;
+        font-size: 11px;
+        margin-right: 5px;
+      }
+      .video {
+        width: 100%;
+        background: #000;
+        aspect-ratio: 16/9;
+        border-radius: 14px;
+      }
+      #notice {
+        position: fixed;
+        z-index: 30;
+        left: 20px;
+        right: 20px;
+        bottom: calc(90px + env(safe-area-inset-bottom));
+        background: #3a3020;
+        padding: 14px;
+        border-radius: 6px;
+        display: none;
+        box-shadow: 0 10px 30px #0007;
+      }
+      .search-tabs {
+        display: flex;
+        gap: 8px;
+        margin: 14px 0 22px;
+      }
+      .search-tabs button {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 8px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+      }
+      .search-tabs button[aria-pressed='true'] {
+        background: var(--accent);
+        color: #211706;
+      }
+      .muted a {
+        color: var(--accent);
+      }
+      .loader {
+        display: inline-block;
+        width: 16px;
+        height: 16px;
+        border: 2px solid #715e38;
+        border-top-color: var(--accent);
+        border-radius: 50%;
+        animation: spin 0.8s linear infinite;
+        vertical-align: middle;
+        margin-right: 8px;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @media (min-width: 700px) {
+        .hero {
+          min-height: 400px;
+        }
+        .detail {
+          grid-template-columns: 180px 1fr;
+        }
+        .overlay {
+          padding: 30px;
+        }
+        .bottom {
+          gap: 8px;
+        }
+      }
+
+      .sheet,
+      .detail > *,
+      .field,
+      .sources,
+      .source,
+      .source > * {
+        min-width: 0;
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+      .field,
+      .sources,
+      .source {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .source {
+        width: 100%;
+        white-space: normal;
+      }
+      select {
+        min-width: 0;
+        text-overflow: ellipsis;
+      }
+      .art img {
+        min-width: 0;
+        min-height: 0;
+      }
+      #timeline {
+        padding: 8px 0;
+        accent-color: var(--accent);
+      }
+
+      body {
+        background: radial-gradient(ellipse at top center, #211a0d66, transparent 420px), var(--bg);
+      }
+      h1,
+      h2 {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 500;
+        overflow-wrap: anywhere;
+      }
+      h2 {
+        font-size: 23px;
+      }
+      .hero {
+        box-shadow:
+          0 8px 28px #0008,
+          inset 0 0 0 1px #eebf633d;
+      }
+      .hero > div {
+        min-width: 0;
+        width: 100%;
+      }
+      .hero:after,
+      .art:after {
+        content: '';
+        pointer-events: none;
+        position: absolute;
+        inset: 7px;
+        --edge: linear-gradient(#efc974, #efc974);
+        background:
+          var(--edge) left top/19px 1px,
+          var(--edge) left top/1px 19px,
+          var(--edge) right top/19px 1px,
+          var(--edge) right top/1px 19px,
+          var(--edge) left bottom/19px 1px,
+          var(--edge) left bottom/1px 19px,
+          var(--edge) right bottom/19px 1px,
+          var(--edge) right bottom/1px 19px;
+        background-repeat: no-repeat;
+      }
+      .hero h1 {
+        font-size: clamp(34px, 9vw, 60px);
+        line-height: 1.04;
+        margin: 10px 0 16px;
+        text-wrap: balance;
+        text-shadow: 0 1px 9px #000;
+      }
+      .eyebrow {
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-shadow: 0 1px 5px #000;
+      }
+      .hero .actions {
+        align-items: center;
+        justify-content: space-between;
+      }
+      .primary {
+        background: linear-gradient(110deg, #ffe39a, #ffd060 48%, #efb648);
+        box-shadow: inset 0 1px 0 #fff5;
+        font-size: 15px;
+      }
+      .pages {
+        display: flex;
+        gap: 0;
+      }
+      .pages button {
+        background: none;
+        padding: 0;
+        width: 22px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
+      }
+      .pages button:before,
+      .row-head h2:before {
+        display: inline-block;
+        content: '';
+        height: 7px;
+        width: 7px;
+        transform: rotate(45deg);
+        border: 1px solid #e7cc8c99;
+      }
+      .pages [aria-current='true']:before,
+      .row-head h2:before {
+        background: var(--accent);
+        border-color: var(--accent);
+      }
+      .row-head h2:before {
+        margin: 0 12px 4px 2px;
+        width: 6px;
+        height: 6px;
+      }
+      .row-head {
+        margin: 27px 0 14px;
+      }
+      .rail {
+        grid-auto-columns: clamp(112px, 32vw, 178px);
+      }
+      .art {
+        position: relative;
+        box-shadow: inset 0 0 0 1px #ffdf9030;
+        border-radius: 5px;
+      }
+      .art:after {
+        opacity: 0;
+      }
+      .poster:focus-visible .art:after,
+      .detail .art:after {
+        opacity: 0.9;
+      }
+      .poster small {
+        font-variant-numeric: tabular-nums;
+        font-size: 12px;
+      }
+      .poster strong {
+        font-weight: 550;
+        margin-top: 3px;
+      }
+      .resume {
+        color: var(--accent) !important;
+      }
+      .resume-card {
+        position: relative;
+        min-width: 0;
+        scroll-snap-align: start;
+      }
+      .resume-card .poster {
+        width: 100%;
+        scroll-snap-align: none;
+      }
+      .watched {
+        display: block;
+        position: absolute;
+        inset: auto 0 0;
+        height: 5px;
+        background: #171007d9;
+      }
+      .watched span {
+        display: block;
+        height: 100%;
+        background: var(--accent);
+      }
+      .more {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 44px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        background: transparent;
+      }
+      .more::before {
+        content: '•••';
+        letter-spacing: 1px;
+        font-size: 13px;
+        line-height: 32px;
+        width: 32px;
+        border-radius: 50%;
+        background: #100d08e8;
+        box-shadow: 0 0 0 1px #fff3;
+      }
+      #resumeOptions {
+        margin: auto auto max(12px, env(safe-area-inset-bottom));
+        width: min(420px, calc(100% - 24px));
+        padding: 22px 18px 14px;
+        color: var(--ink);
+        background: linear-gradient(140deg, #292114, #15120e);
+        border: 1px solid #675136;
+        border-radius: 16px;
+        overflow-wrap: anywhere;
+      }
+      #resumeOptions::backdrop {
+        background: #000b;
+      }
+      #resumeOptions h2 {
+        margin: 8px 0;
+      }
+      #resumeOptions p {
+        line-height: 1.5;
+      }
+      #resumeOptions button {
+        display: block;
+        width: 100%;
+        margin-top: 8px;
+      }
+      #resumeOptions .error {
+        font-size: 14px;
+      }
+      .bottom svg {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.7;
+        stroke-linejoin: round;
+        stroke-linecap: round;
+      }
+      .bottom {
+        background: #100e0cf7;
+        padding-top: 4px;
+        padding-bottom: calc(4px + env(safe-area-inset-bottom));
+        border-color: #634e2d;
+      }
+      .bottom button {
+        position: relative;
+      }
+      .bottom .active:before {
+        content: '';
+        background: var(--accent);
+        position: absolute;
+        top: -5px;
+        width: 36px;
+        height: 2px;
+        box-shadow: 0 1px 10px #fcc64980;
+      }
+      button {
+        min-height: 44px;
+        -webkit-tap-highlight-color: transparent;
+      }
+      button:active {
+        filter: brightness(0.8);
+      }
+      .back {
+        background: none;
+        color: var(--accent);
+        padding-left: 0;
+      }
+      .sheet {
+        overflow-wrap: anywhere;
+      }
+      .detail {
+        grid-template-columns: minmax(90px, 30%) minmax(0, 1fr);
+        align-items: center;
+      }
+      .detail h1 {
+        line-height: 1.08;
+      }
+      .detail p {
+        line-height: 1.5;
+      }
+      .description {
+        font-size: 15px;
+      }
+      #find,
+      #start {
+        width: 100%;
+      }
+      .source {
+        background: linear-gradient(110deg, #221d15, #141310);
+        border-left: 2px solid var(--accent);
+      }
+      .source > span:after {
+        content: '▶';
+        float: right;
+        padding: 5px;
+        color: var(--accent);
+        font-size: 12px;
+      }
+      .source small {
+        font-size: 12px;
+        line-height: 1.4;
+      }
+      .pill {
+        border-radius: 4px;
+      }
+      #search {
+        flex-wrap: nowrap;
+      }
+      #query {
+        min-width: 0;
+      }
+      .panel {
+        background: linear-gradient(145deg, #241e14, #14120f);
+      }
+      .panel h1 {
+        color: var(--accent);
+      }
+      @media (max-width: 699px) {
+        main:has(#continueRow) .hero {
+          min-height: clamp(238px, 36svh, 350px);
+        }
+      }
+      @media (min-width: 700px) {
+        .hero {
+          padding: 44px;
+          min-height: 440px;
+        }
+        .hero:before {
+          background: linear-gradient(50deg, #080706fa, #090705a0 38%, transparent 77%);
+        }
+        .detail {
+          grid-template-columns: 180px 1fr;
+        }
+        .hero .actions {
+          justify-content: start;
+          gap: 28px;
+        }
+      }
+      @media (max-width: 360px) {
+        .pages button {
+          width: 17px;
+        }
+        .hero {
+          padding: 18px;
+        }
+        .hero .primary {
+          padding: 10px;
+        }
+        .detail {
+          gap: 12px;
+        }
+        .grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+          animation: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="brand" src="/assets/wordmark.png" alt="BabylonStream" />
+      <div class="connection" role="status">
+        <span class="dot" id="dot"></span><span id="conn">Sin conectar</span>
+      </div>
+    </header>
+    <main id="main" aria-live="polite"></main>
+    <nav class="bottom" aria-label="Navegación">
+      <button data-tab="home" aria-current="page" class="active">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23">
+          <path d="M3 10 12 2 21 10V21H15V14H9V21H3Z" /></svg
+        >Inicio</button
+      ><button data-tab="search">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23">
+          <path d="M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0M16 16l6 6" /></svg
+        >Buscar</button
+      ><button data-tab="list">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23">
+          <path d="M5 3H19V22L12 17 5 22Z" /></svg
+        >Mi lista</button
+      ><button data-tab="settings">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23">
+          <path d="M3 6H8M12 6H21M3 18H12M16 18H21M8 3V9H12V3ZM12 15V21H16V15Z" /></svg
+        >Ajustes
+      </button>
+    </nav>
+    <section class="overlay" id="overlay" aria-label="Ficha y reproducción" role="dialog" aria-modal="true">
+      <div class="sheet" id="sheet"></div>
+    </section>
+    <dialog id="resumeOptions" aria-labelledby="resumeTitle" aria-describedby="resumeHint">
+      <span class="eyebrow">Continuar viendo</span>
+      <h2 id="resumeTitle"></h2>
+      <p id="resumeHint" class="muted"></p>
+      <div class="error" role="alert"></div>
+      <button class="primary" id="removeResume">Quitar de Continuar viendo</button>
+      <button id="cancelResume" autofocus>Cancelar</button>
+    </dialog>
+    <div id="notice" role="status"></div>
+    <script>
+      'use strict';
+      const $ = (s) => document.querySelector(s),
+        main = $('#main'),
+        sheet = $('#sheet'),
+        overlay = $('#overlay');
+      const local =
+        (location.protocol === 'http:' && location.hostname !== 'localhost') ||
+        location.pathname === '/web' ||
+        location.pathname === '/web/';
+      const hosted = !local;
+      let tab = 'home',
+        generation = 0,
+        detailGeneration = 0,
+        current = null,
+        activeHash = '',
+        activeToken = null,
+        poll = null,
+        playGeneration = 0,
+        noticeTimer,
+        subtitleUrls = [];
+      const storage = {
+        get(k, d) {
+          try {
+            return JSON.parse(localStorage.getItem(k)) ?? d;
+          } catch {
+            return d;
+          }
+        },
+        set(k, v) {
+          try {
+            localStorage.setItem(k, JSON.stringify(v));
+          } catch {}
+        },
+      };
+      const esc = (s) =>
+        String(s ?? '').replace(
+          /[&<>"']/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
+        );
+      const safeImage = (s) => {
+        try {
+          const u = new URL(s);
+          if (u.protocol === 'http:') u.protocol = 'https:';
+          return u.protocol === 'https:' ? u.href : '';
+        } catch {
+          return '';
+        }
+      };
+      const loading = (t) => '<p class="empty"><span class="loader"></span>' + esc(t) + '</p>';
+      const fail = (e) => '<p class="empty error">' + esc(e.message || e) + '</p>';
+      function notify(t) {
+        $('#notice').textContent = t;
+        $('#notice').style.display = 'block';
+        clearTimeout(noticeTimer);
+        noticeTimer = setTimeout(() => ($('#notice').style.display = 'none'), 3500);
+      }
+      function requirePairing() {
+        if ($('#pair')) return;
+        generation++;
+        detailGeneration++;
+        cleanup(false);
+        overlay.classList.remove('open');
+        sheet.innerHTML = '';
+        document.body.style.overflow = '';
+        $('.bottom').style.display = 'none';
+        main.innerHTML =
+          '<section class="panel"><h1>Vinculá tu dispositivo</h1><p>En la terminal del servidor ejecutá <code>node lib/access.js pair</code> desde la carpeta de instalación. El código dura cinco minutos.</p><form id="pair"><div class="field"><label for="code">Código de 8 dígitos</label><input id="code" inputmode="numeric" pattern="[0-9]{8}" maxlength="8" autocomplete="one-time-code" required></div><button class="primary">Vincular</button><p role="alert" id="pairError"></p></form></section>';
+        $('#pair').onsubmit = async (e) => {
+          e.preventDefault();
+          const input = $('#code'),
+            button = e.target.querySelector('button');
+          button.disabled = true;
+          try {
+            const response = await fetch('/api/pair', {
+              method: 'POST',
+              headers: { 'X-Babylon-Pair': input.value },
+            });
+            if (!response.ok) throw Error((await response.json()).error);
+            location.reload();
+          } catch (err) {
+            $('#pairError').textContent = err.message;
+            input.value = '';
+            button.disabled = false;
+          }
+        };
+      }
+      async function api(path, params = {}, options = {}) {
+        const u = new URL('/api/' + path, location.origin);
+        Object.entries(params).forEach(([k, v]) => u.searchParams.set(k, v));
+        const r = await fetch(u, { cache: 'no-store', ...options });
+        const d = await r.json();
+        if (r.status === 401) requirePairing();
+        if (!r.ok) throw Error(d.error || 'Error ' + r.status);
+        return d;
+      }
+      const decoder = document.createElement('video');
+      const canPlayHevc = (profile) =>
+        decoder.canPlayType('video/mp4; codecs="hvc1.' + profile + '"') === 'probably' ? 1 : 0;
+      const caps = () => ({
+        browser: 1, hevc: canPlayHevc('1.6.L120.B0'), hevc10: canPlayHevc('2.4.L120.B0'),
+        vp9: 0, ac3: 0, eac3: 0, uhd: 0,
+      });
+      function connected(ok) {
+        $('#dot').classList.toggle('ok', ok);
+        $('#conn').textContent = ok ? 'En línea' : 'Sin conectar';
+      }
+      function el(html) {
+        const t = document.createElement('template');
+        t.innerHTML = html.trim();
+        return t.content.firstElementChild;
+      }
+      function artwork(item) {
+        const fallback = /^tt\d+$/.test(item.id)
+          ? 'https://images.metahub.space/poster/medium/' + item.id + '/img'
+          : '';
+        const src = safeImage(item.poster) || fallback;
+        return (
+          '<span class="art">' +
+          (src
+            ? '<img loading="lazy" decoding="async" src="' +
+              esc(src) +
+              '" data-fallback="' +
+              esc(fallback) +
+              '" alt="' +
+              esc(item.name) +
+              '">'
+            : '▶') +
+          '</span>'
+        );
+      }
+      document.addEventListener(
+        'error',
+        (event) => {
+          const img = event.target;
+          if (!(img instanceof HTMLImageElement) || !img.closest('.art')) return;
+          const alternate = img.dataset.fallback;
+          if (alternate && img.src !== alternate) {
+            img.src = alternate;
+            return;
+          }
+          img.replaceWith('▶');
+        },
+        true,
+      );
+      function card(item) {
+        let b = el(
+          '<button class="poster">' +
+            artwork(item) +
+            '<strong>' +
+            esc(item.name) +
+            '</strong><small>' +
+            esc(item.year || (item.type === 'series' ? 'Serie' : 'Película')) +
+            '</small></button>',
+        );
+        b.onclick = () => openDetail(item);
+        if (!item.videoId) return b;
+        b.querySelector('small').className = 'resume';
+        if (item.duration > 0 && item.position > 0) {
+          const bar = el('<span class="watched" aria-hidden="true"><span></span></span>');
+          bar.firstChild.style.width = Math.min(100, (item.position / item.duration) * 100) + '%';
+          b.querySelector('.art').append(bar);
+        }
+        const wrap = el('<div class="resume-card"></div>');
+        const more = el('<button class="more" aria-haspopup="dialog"></button>');
+        more.setAttribute('aria-label', 'Opciones de ' + item.name);
+        more.onclick = () => resumeOptions(item, wrap);
+        wrap.append(b, more);
+        return wrap;
+      }
+      const titleKey = (item) => item.type + ':' + item.id.split(':')[0];
+      function forgetLegacy(item) {
+        const history = storage.get('pocket-history', []);
+        const keep = history.filter((e) => e.item && titleKey(e.item) !== titleKey(item));
+        if (keep.length !== history.length) storage.set('pocket-history', keep);
+      }
+      function continueItems(items) {
+        // El servidor tiene prioridad sobre las marcas de versiones anteriores de Pocket.
+        const seen = new Set();
+        const unique = [];
+        const add = (item) => {
+          const key = titleKey(item);
+          if (seen.has(key) || unique.length >= 24) return;
+          seen.add(key);
+          unique.push(item);
+        };
+        items.forEach(add);
+        const history = storage.get('pocket-history', []);
+        const legacy = history.filter((e) => e.item?.id && e.key && e.time > 0 && !seen.has(titleKey(e.item)));
+        if (legacy.length !== history.length) storage.set('pocket-history', legacy);
+        for (const e of legacy) {
+          const videoId = e.key.slice(e.item.type.length + 1);
+          const [id, season, episode] = videoId.split(':');
+          add({
+            ...e.item, id, videoId, legacy: true,
+            year: (season ? 'T' + season + ' E' + episode + ' · ' : '') + clock(e.time),
+          });
+        }
+        return unique;
+      }
+      let rowRequest = 0;
+      function replaceContinue(items) {
+        const old = $('#continueRow');
+        const scroll = old?.querySelector('.rail').scrollLeft || 0;
+        const fragment = document.createDocumentFragment();
+        addRows(fragment, [{ title: 'Continuar viendo', items: continueItems(items) }]);
+        if (old) old.replaceWith(fragment);
+        else if (main.querySelector('.hero')) main.querySelector('.hero').after(fragment);
+        else main.prepend(fragment);
+        const rail = $('#continueRow .rail');
+        if (rail) rail.scrollLeft = scroll;
+      }
+      async function refreshContinue() {
+        const g = generation, request = ++rowRequest;
+        await lastSave;
+        if (g !== generation || tab !== 'home') return;
+        try {
+          const r = await api('progress/row');
+          if (g === generation && request === rowRequest) replaceContinue(r.items);
+        } catch {}
+      }
+      function resumeOptions(item, card) {
+        const dialog = $('#resumeOptions');
+        const remove = $('#removeResume');
+        const error = dialog.querySelector('.error');
+        const index = [...card.parentNode.children].indexOf(card);
+        $('#resumeTitle').textContent = item.name;
+        $('#resumeHint').textContent = item.legacy
+          ? 'Se quitará la marca guardada en este dispositivo.'
+          : item.year + ' · Se quita de Inicio en tus dispositivos. Podés retomar desde la ficha.';
+        error.textContent = '';
+        $('#cancelResume').onclick = () => dialog.close();
+        dialog.onclick = (event) => {
+          if (event.target === dialog && !remove.disabled) dialog.close();
+        };
+        dialog.oncancel = (event) => { if (remove.disabled) event.preventDefault(); };
+        remove.onclick = async () => {
+          remove.disabled = $('#cancelResume').disabled = true;
+          error.textContent = '';
+          try {
+            const r = await api('progress/remove', { type: item.type, id: item.id }, {
+              method: 'POST', headers: { 'X-Babylon-Action': 'remove' },
+            });
+            rowRequest++;
+            forgetLegacy(item);
+            dialog.close();
+            replaceContinue(r.items);
+            const cards = document.querySelectorAll('#continueRow .poster');
+            (cards[Math.min(index, cards.length - 1)] || $('.hero button') || $('.bottom .active'))
+              .focus({ preventScroll: true });
+            notify('Se quitó de Continuar viendo');
+          } catch (e) {
+            if ($('#pair')) dialog.close();
+            else error.textContent = 'No se pudo quitar. ' + e.message;
+          } finally {
+            remove.disabled = $('#cancelResume').disabled = false;
+          }
+        };
+        dialog.showModal();
+      }
+      function addRows(container, rows, grid = false) {
+        for (const r of rows || []) {
+          if (!r.items?.length) continue;
+          const section = el(
+            '<section><div class="row-head"><h2>' +
+              esc(r.title) +
+              '</h2></div><div class="' +
+              (grid ? 'grid' : 'rail') +
+              '"></div></section>',
+          );
+          if (r.title === 'Continuar viendo') section.id = 'continueRow';
+          r.items.forEach((i) => section.lastElementChild.append(card(i)));
+          container.append(section);
+        }
+      }
+      function switchTab(t) {
+        tab = t;
+        generation++;
+        document.querySelectorAll('[data-tab]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === t);
+          if (b.dataset.tab === t) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+        window.scrollTo(0, 0);
+        render();
+      }
+      document.querySelectorAll('[data-tab]').forEach((b) => (b.onclick = () => switchTab(b.dataset.tab)));
+      function launcher() {
+        $('.bottom').hidden = true;
+        $('.bottom').style.display = 'none';
+        $('.connection').style.display = 'none';
+        main.innerHTML =
+          '<section class="hero"><div><span class="eyebrow">Tu cine personal</span><h1>Tu próxima película, en el bolsillo.</h1><p>Conectá con el servidor BabylonStream de tu notebook para acceder a tu catálogo y a tu lista.</p></div></section><section class="panel"><h2>Conectar a la notebook</h2><p>Tu móvil debe estar en la misma red Wi-Fi. El video va directamente desde tu servidor, sin pasar por la portada externa.</p><form id="connect"><div class="field"><label for="address">Dirección de tu servidor</label><input id="address" placeholder="192.168.1.20:8095" inputmode="url" required value="' +
+          esc(storage.get('pocket-address', '')) +
+          '"></div><button class="primary" type="submit">Abrir BabylonStream</button></form><p class="muted">Desde el navegador, elegí Compartir → Añadir a pantalla de inicio.</p></section>';
+        $('#connect').onsubmit = (e) => {
+          e.preventDefault();
+          try {
+            let raw = $('#address').value.trim();
+            let u = new URL(raw.includes('://') ? raw : 'http://' + raw);
+            if (!['http:', 'https:'].includes(u.protocol) || u.username || u.password)
+              throw Error('Dirección inválida');
+            storage.set('pocket-address', u.host);
+            location.href = u.origin + '/web';
+          } catch (e) {
+            notify(e.message);
+          }
+        };
+      }
+      function marquee(items) {
+        const h = el(
+          '<section class="hero" aria-label="Selección de hoy"><div><span class="eyebrow"></span><h1></h1><div class="actions"><button class="primary">Ver ficha  →</button><div class="pages"></div></div></div></section>',
+        );
+        const pages = h.querySelector('.pages');
+        let index = 0,
+          origin;
+        function display(n) {
+          index = (n + items.length) % items.length;
+          const item = items[index];
+          h.querySelector('h1').textContent = item.name;
+          h.querySelector('.eyebrow').textContent = [
+            'Para ver hoy',
+            item.type === 'series' ? 'Serie' : 'Película',
+            item.year,
+          ]
+            .filter(Boolean)
+            .join('  ·  ');
+          const layers = [safeImage(item.background), safeImage(item.poster)]
+            .filter(Boolean)
+            .map((url) => 'url(' + JSON.stringify(url) + ')');
+          h.style.backgroundImage = layers.join(',') || 'none';
+          [...pages.children].forEach((button, i) =>
+            button.setAttribute('aria-current', String(i === index)),
+          );
+        }
+        if (items.length > 1)
+          items.forEach((item, i) => {
+            const btn = document.createElement('button');
+            btn.setAttribute('aria-label', 'Mostrar ' + item.name);
+            btn.onclick = () => display(i);
+            pages.append(btn);
+          });
+        h.ontouchstart = (e) => {
+          origin = e.touches[0];
+        };
+        h.ontouchend = (e) => {
+          const end = e.changedTouches[0],
+            dx = end.clientX - origin.clientX;
+          if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(end.clientY - origin.clientY))
+            display(index - Math.sign(dx));
+        };
+        h.querySelector('.primary').onclick = () => openDetail(items[index]);
+        display(0);
+        return h;
+      }
+      async function render() {
+        const g = generation;
+        if (hosted) {
+          launcher();
+          return;
+        }
+        if (tab === 'settings') {
+          main.innerHTML =
+            '<section class="panel"><h1>Ajustes</h1><p>Servidor local: ' +
+            esc(location.host) +
+            '</p><form id="lb"><div class="field"><label for="lbuser">Usuario de la lista pública</label><input id="lbuser" placeholder="@usuario" autocomplete="off"></div><button class="primary">Guardar cuenta</button></form><p>La misma watchlist y configuración que en TV. El servidor admite una reproducción a la vez.</p><button id="refresh">Comprobar conexión</button></section>';
+          try {
+            let d = await api('watchlist');
+            if (g !== generation) return;
+            $('#lbuser').value = d.letterboxdUser || '';
+          } catch (e) {
+            notify(e.message);
+          }
+          if (g !== generation) return;
+          $('#lb').onsubmit = async (e) => {
+            e.preventDefault();
+            try {
+              await api('letterboxd', { user: $('#lbuser').value });
+              notify('Cuenta actualizada');
+            } catch (e) {
+              notify(e.message);
+            }
+          };
+          $('#refresh').onclick = async () => {
+            try {
+              await api('ping');
+              connected(true);
+              notify('En línea');
+            } catch (e) {
+              connected(false);
+              notify(e.message);
+            }
+          };
+          return;
+        }
+        if (tab === 'search') {
+          main.innerHTML =
+            '<div class="row-head"><h2>Encontrá qué ver</h2></div><form class="actions" id="search"><input id="query" type="search" placeholder="Película o serie" required><button class="primary">Buscar</button></form><div class="search-tabs" role="group" aria-label="Tipo de resultado"><button type="button" data-scope="all" aria-pressed="true">Todo</button><button type="button" data-scope="series" aria-pressed="false">Series</button><button type="button" data-scope="movie" aria-pressed="false">Películas</button></div><div id="results" class="empty">Buscá por título.</div>';
+          let seq = 0,
+            scope = 'all';
+          const run = async () => {
+            const q = $('#query').value.trim();
+            if (!q) return;
+            const n = ++seq,
+              target = $('#results');
+            target.innerHTML = loading('Buscando…');
+            try {
+              const d = await api('search', { q, scope });
+              if (g !== generation || n !== seq) return;
+              target.innerHTML = '';
+              const rows = (d.rows || []).filter(
+                (r) =>
+                  scope === 'all' || (scope === 'series' ? r.title === 'Series' : r.title === 'Películas'),
+              );
+              for (const r of rows) {
+                if (r.items?.length) addRows(target, [r], true);
+                else target.append(el('<p class="muted">' + esc(r.title) + ': sin resultados.</p>'));
+              }
+              if (!rows.length) target.textContent = 'No encontramos resultados.';
+              if (d.errors?.length)
+                target.append(el('<p class="muted">Algún catálogo no respondió. Podés reintentar.</p>'));
+            } catch (e) {
+              if (g === generation && n === seq) target.innerHTML = fail(e);
+            }
+          };
+          $('#search').onsubmit = (e) => {
+            e.preventDefault();
+            run();
+          };
+          document.querySelectorAll('[data-scope]').forEach(
+            (b) =>
+              (b.onclick = () => {
+                scope = b.dataset.scope;
+                document
+                  .querySelectorAll('[data-scope]')
+                  .forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+                run();
+              }),
+          );
+          return;
+        }
+        main.innerHTML = loading(tab === 'list' ? 'Cargando tu lista…' : 'Cargando catálogo…');
+        try {
+          const d = await api(tab === 'list' ? 'watchlist' : 'home');
+          if (g !== generation) return;
+          connected(true);
+          main.innerHTML = '';
+          if (tab === 'home') {
+            const row = d.rows.find((r) => r.title === 'Continuar viendo');
+            const items = continueItems(row?.items || []);
+            if (row) row.items = items;
+            else if (items.length) d.rows.unshift({ title: 'Continuar viendo', items });
+            const featured =
+              d.rows.find((r) => r.items?.length && !r.items[0].videoId && r.title.includes('populares')) ||
+              d.rows.find((r) => r.items?.length && !r.items[0].videoId);
+            if (featured) main.append(marquee(featured.items.slice(0, 5)));
+          } else {
+            main.append(
+              el('<div class="row-head"><h2>Mi lista</h2><button id="reload">Actualizar</button></div>'),
+            );
+            $('#reload').onclick = () => render();
+            if (d.message) main.append(el('<p class="muted">' + esc(d.message) + '</p>'));
+          }
+          addRows(main, d.rows, tab === 'list');
+          if (!main.children.length) main.textContent = 'Todavía no hay títulos.';
+        } catch (e) {
+          if (g !== generation) return;
+          connected(false);
+          main.innerHTML = fail(e) + '<button id="retry">Reintentar</button>';
+          $('#retry').onclick = render;
+        }
+      }
+      function show(html) {
+        overlay.classList.add('open');
+        sheet.innerHTML = html;
+        overlay.scrollTop = 0;
+        document.body.style.overflow = 'hidden';
+        $('#back').onclick = closeDetail;
+        $('#back').focus({ preventScroll: true });
+      }
+      let savePlayback = null,
+        lastSave = null,
+        dirtyHome = false;
+      let nextTimer;
+      function cleanup(stop = true) {
+        clearInterval(nextTimer);
+        savePlayback?.();
+        savePlayback = null;
+        playGeneration++;
+        clearInterval(poll);
+        poll = null;
+        const v = $('#video');
+        if (v) {
+          v.onplay = v.onpause = v.ontimeupdate = v.onended = v.onerror = null;
+          v.pause();
+          v.removeAttribute('src');
+          v.load();
+        }
+        subtitleUrls.forEach(URL.revokeObjectURL);
+        subtitleUrls = [];
+        if (stop && activeHash) api('stop', stopParams()).catch(() => {});
+        activeHash = '';
+        activeToken = null;
+      }
+      function stopParams() {
+        return activeToken == null ? { hash: activeHash } : { hash: activeHash, token: activeToken };
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) $('#back').click();
+      });
+      function closeDetail() {
+        detailGeneration++;
+        cleanup();
+        overlay.classList.remove('open');
+        document.body.style.overflow = '';
+        sheet.innerHTML = '';
+        if (dirtyHome && tab === 'home') {
+          dirtyHome = false;
+          refreshContinue();
+        }
+      }
+      const back = '<button class="back" id="back">← Volver al catálogo</button>';
+      async function openDetail(item) {
+        cleanup();
+        const g = ++detailGeneration;
+        current = item;
+        show(back + loading('Cargando ficha…'));
+        try {
+          const d = await api('meta/' + item.type + '/' + item.id);
+          if (g !== detailGeneration) return;
+          current = { ...item, ...d };
+          show(
+            back +
+              '<div class="detail">' +
+              artwork(d) +
+              '<div><span class="eyebrow">' +
+              (d.type === 'movie' ? 'Película' : 'Serie') +
+              '</span><h1>' +
+              esc(d.name) +
+              '</h1><p class="muted">' +
+              esc(d.info) +
+              '</p><button id="fav" class="secondary">' +
+              (d.inList ? '✓ En mi lista' : '+ Mi lista') +
+              '</button></div></div><p class="description">' +
+              esc(d.description) +
+              '</p><div id="episode"></div><div id="sourceArea"></div>',
+          );
+          let inList = d.inList;
+          $('#fav').onclick = async () => {
+            try {
+              const r = await api('watchlist/' + (inList ? 'remove' : 'add'), { type: d.type, id: d.id });
+              inList = r.inList;
+              $('#fav').textContent = inList ? '✓ En mi lista' : '+ Mi lista';
+              notify('Lista actualizada');
+            } catch (e) {
+              notify(e.message);
+            }
+          };
+          if (d.type === 'series') {
+            let e = $('#episode');
+            e.innerHTML =
+              '<div class="field"><label for="season">Temporada</label><select id="season"></select></div><div class="field"><label for="episodeSelect">Episodio</label><select id="episodeSelect"></select></div><button class="primary" id="find">Ver fuentes</button>';
+            const s = $('#season'),
+              ep = $('#episodeSelect');
+            d.seasons.forEach((x, i) => s.add(new Option(x.title, i)));
+            const update = () => {
+              ep.innerHTML = '';
+              (d.seasons[Number(s.value)]?.episodes || []).forEach((x) => ep.add(new Option(x.title, x.id)));
+              $('#find').disabled = !ep.value;
+            };
+            const seasonIndex = d.seasons.findIndex((x) => x.episodes.some((e) => e.id === item.videoId));
+            if (seasonIndex >= 0) s.value = String(seasonIndex);
+            update();
+            if (seasonIndex >= 0) ep.value = item.videoId;
+            const resetSources = () => {
+              sourceSeq++;
+              $('#sourceArea').innerHTML = '';
+            };
+            s.onchange = () => {
+              update();
+              resetSources();
+            };
+            ep.onchange = resetSources;
+            $('#find').onclick = () => sources(d, ep.value);
+          } else {
+            $('#episode').innerHTML = '<button class="primary" id="find">▶ Ver fuentes disponibles</button>';
+            $('#find').onclick = () => sources(d, d.id);
+          }
+        } catch (e) {
+          if (g === detailGeneration) show(back + fail(e));
+        }
+      }
+      let sourceSeq = 0;
+      async function sources(d, id) {
+        cleanup();
+        const g = detailGeneration,
+          n = ++sourceSeq,
+          area = $('#sourceArea');
+        area.innerHTML = loading('Buscando fuentes y comprobando disponibilidad…');
+        try {
+          const r = await api('streams/' + d.type + '/' + id, caps());
+          if (g !== detailGeneration || n !== sourceSeq) return;
+          area.innerHTML =
+            '<div class="row-head"><h2>Fuentes disponibles</h2></div><p class="muted">Orden recomendado del servidor' +
+            (r.recentText ? ' · ' + esc(r.recentText) : '') +
+            '</p><div class="field"><label for="sort">Ordenar</label><select id="sort"><option value="rank">Recomendadas</option><option value="seeds">Más disponibles</option><option value="size">Menor tamaño</option><option value="quality">Mejor calidad</option></select></div><div class="sources" id="sources"></div>';
+          const draw = () => {
+            const list = [...(r.streams || [])];
+            const sort = $('#sort').value;
+            if (sort === 'seeds') list.sort((a, b) => b.seeds - a.seeds);
+            if (sort === 'size') list.sort((a, b) => (a.mb || Infinity) - (b.mb || Infinity));
+            if (sort === 'quality') list.sort((a, b) => b.qualityRank - a.qualityRank);
+            const target = $('#sources');
+            target.innerHTML = '';
+            if (!list.length) target.textContent = 'No hay fuentes disponibles.';
+            list.forEach((s) => {
+              let b = el(
+                '<button class="source"><span><span class="pill">' +
+                  (s.audio === 'stereo'
+                    ? 'Estéreo'
+                    : s.audio === 'surround'
+                      ? 'Multicanal'
+                      : 'Sin identificar · a estéreo') +
+                  '</span></span><b>' +
+                  esc(s.label) +
+                  '</b><small>' +
+                  esc(s.file) +
+                  '</small></button>',
+              );
+              b.onclick = () => play(d, id, s);
+              target.append(b);
+            });
+          };
+          $('#sort').onchange = draw;
+          draw();
+          area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (e) {
+          if (g === detailGeneration && n === sourceSeq) area.innerHTML = fail(e);
+        }
+      }
+      function clock(t) {
+        return new Date(Math.floor(t) * 1000).toISOString().slice(11, 19);
+      }
+      function toVtt(s) {
+        return (
+          'WEBVTT\n\n' +
+          s
+            .replace(/^\uFEFF/, '')
+            .replace(/\r/g, '')
+            .replace(/^(\d+)\s*\n(?=\d{2}:)/gm, '')
+            .replace(/(\d{2}:\d{2}:\d{2}),(\d{3})/g, '$1.$2')
+        );
+      }
+      async function queueNext(d, id, p, video) {
+        try {
+          const { next } = await api('next/series/' + id);
+          if (p !== playGeneration || !next || !video.ended) return;
+          const panel = el(
+            '<section class="panel"><span class="eyebrow">A continuación</span><h2>' +
+              esc(next.title) +
+              '</h2><p>' +
+              esc(next.name) +
+              '</p><div class="actions"><button class="primary" id="now"></button><button id="cancelNext">Cancelar</button></div></section>',
+          );
+          video.after(panel);
+          panel.scrollIntoView({ block: 'center' });
+          let left = 8;
+          const cancel = () => {
+            clearInterval(nextTimer);
+            panel.remove();
+            video.removeEventListener('play', cancel);
+          };
+          const go = async () => {
+            cancel();
+            if (p !== playGeneration || !video.ended) return;
+            $('#playerState').innerHTML = loading('Buscando fuentes para ' + next.title + '…');
+            const r = await api('streams/series/' + next.id, caps());
+            if (p !== playGeneration || !video.ended) return;
+            if (!r.streams?.length) throw Error('No hay fuentes para el siguiente episodio.');
+            await play(d, next.id, r.streams[0], undefined, undefined, video);
+          };
+          const startNext = () =>
+            go().catch((err) => {
+              if (p === playGeneration) $('#playerState').innerHTML = fail(err);
+            });
+          const update = () => {
+            $('#now').textContent = 'Reproducir en ' + left + ' s';
+          };
+          $('#now').onclick = startNext;
+          $('#cancelNext').onclick = cancel;
+          video.addEventListener('play', cancel, { once: true });
+          update();
+          nextTimer = setInterval(() => {
+            if (--left <= 0) startNext();
+            else update();
+          }, 1000);
+        } catch (err) {
+          if (p === playGeneration) notify(err.message);
+        }
+      }
+      function playbackStatus(v, position) {
+        const speed = (bytes) => bytes >= 1048576
+          ? (bytes / 1048576).toFixed(1) + ' MB/s' : Math.round(bytes / 1024) + ' KB/s';
+        const parts = ['Descarga ' + speed(v.speed || 0)];
+        if (v.need) parts.push('Video ' + speed(v.need));
+        if (v.buffer >= 0) parts.push('Precarga ' + v.buffer + '%');
+        else parts.push((v.progress || 0) + '% descargado', (v.peers || 0) + ' pares');
+        const ahead = position == null ? v.prepared : Math.max(0, v.readyUntil - position);
+        if (v.failed) parts.push('Se detuvo la preparación. Probá otra fuente.');
+        else if (v.complete) parts.push('Video listo');
+        else {
+          if (v.rate != null) parts.push('Preparación ' + v.rate.toFixed(2) + '×');
+          if (v.prepared != null) parts.push(ahead + ' s listos');
+          if (v.waitingForPiece) parts.push('Esperando una pieza del torrent');
+          else if (v.rate != null && v.rate < 1 && ahead < 30)
+            parts.push('Por debajo de 1×. Si se corta, probá una fuente H.264 más liviana.');
+        }
+        return parts.join(' · ');
+      }
+      async function play(d, id, s, target, track, previous) {
+        cleanup(target === undefined);
+        const p = ++playGeneration;
+        activeHash = s.hash;
+        show(
+          '<button class="back" id="back">← Volver a las fuentes</button><h2>' +
+            esc(d.name + (d.type === 'series' ? ' · T' + id.split(':')[1] + ' E' + id.split(':')[2] : '')) +
+            '</h2><div id="playerState">' +
+            loading('Preparando reproducción…') +
+            '</div><p class="muted" id="progress">Conectando al servidor…</p><div id="player"></div>',
+        );
+        $('#back').onclick = () => {
+          cleanup();
+          openDetail({ ...d, videoId: id }).then(() => {
+            if ($('#sourceArea') && current.videoId === id) sources(d, id);
+          });
+        };
+        let readPosition, checking = false;
+        const update = async () => {
+          if (checking || document.hidden) return;
+          checking = true;
+          try {
+            const v = await api('status', { hash: s.hash });
+            if (p !== playGeneration) return;
+            $('#progress').textContent = playbackStatus(v, readPosition?.());
+            if (readPosition && (v.complete || (!v.mode && v.progress === 100))) clearInterval(poll);
+          } catch {} finally {
+            checking = false;
+          }
+        };
+        poll = setInterval(update, 2500);
+        try {
+          const params = { ...caps(), hash: s.hash, idx: s.idx, type: d.type, id, audio: s.audio };
+          const oldKey = d.type + ':' + id;
+          const old = storage.get('pocket-history', []).find((e) => e.key === oldKey);
+          if (target !== undefined) params.start = target;
+          else if (old) params.legacy = Math.floor(old.time);
+          const r = await api('play', params);
+          if (p !== playGeneration) return;
+          activeToken = r.token;
+          const url = new URL(r.path || r.url, location.origin);
+          if (url.origin !== location.origin) throw Error('El servidor devolvió una URL inesperada');
+          const player = $('#player');
+          player.innerHTML =
+            '<video id="video" class="video" controls playsinline preload="metadata"></video><div class="field"><label for="subs">Subtítulos</label><select id="subs"><option value="-1">Desactivados</option></select></div><button id="start" class="primary">▶ Reproducir</button>';
+          if (previous) {
+            previous.querySelectorAll('track').forEach((t) => t.remove());
+            $('#video').replaceWith(previous);
+          }
+          const video = $('#video');
+          $('#playerState').innerHTML = '<p class="muted">' + esc(r.reason || 'Listo') + '</p>';
+          const start = () =>
+            video.play().catch(() => {
+              if (p !== playGeneration) return;
+              $('#start').focus();
+              notify('Tocá Reproducir para continuar');
+            });
+          $('#start').onclick = () => video.paused ? start() : video.pause();
+          video.onerror = () => {
+            $('#playerState').innerHTML = fail(
+              Error('El navegador no pudo reproducir esta fuente. Probá otra o volvé a las fuentes.'),
+            );
+          };
+          const hls = r.streamFormat === 'hls';
+          if (r.start > r.offset)
+            video.addEventListener(
+              'loadedmetadata',
+              () => {
+                video.currentTime = r.start - r.offset;
+              },
+              { once: true },
+            );
+          let seq = 0,
+            saved = -1,
+            ended = false,
+            dragging = false;
+          const position = () => Math.floor(video.currentTime) + r.offset;
+          readPosition = position;
+          update();
+          function save(finished = false) {
+            if (p !== playGeneration || ended || video.seeking || !video.played.length) return;
+            const seconds = position();
+            if (!finished && seconds === saved) return;
+            saved = seconds;
+            ended = finished;
+            dirtyHome = true;
+            const query = new URLSearchParams({
+              token: r.token,
+              seq: ++seq,
+              position: seconds,
+              finished: finished ? 1 : 0,
+            });
+            lastSave = fetch('/api/progress?' + query, { keepalive: true, cache: 'no-store' })
+              .then((res) => {
+                if (!res.ok) throw Error('No se pudo guardar el progreso');
+                if (seconds > 0 || finished) forgetLegacy(d);
+              })
+              .catch(() => {
+                saved = -1;
+              });
+          }
+          savePlayback = () => save();
+          video.onplay = () => {
+            ended = false;
+            $('#start').textContent = 'Pausar';
+          };
+          video.onpause = () => {
+            $('#start').textContent = video.ended ? 'Volver a ver' : 'Reanudar';
+            savePlayback();
+          };
+          video.onended = () => {
+            const complete = !r.duration || position() >= r.duration - 15;
+            save(complete);
+            if (complete && r.autoNext && d.type === 'series') queueNext(d, id, p, video);
+          };
+          let slider;
+          if (hls) {
+            const controls = el(
+              '<div class="field"><label for="timeline" id="time"></label><input id="timeline" type="range" min="0" step="1"><div class="actions"><button id="minus">− 1 min</button><button id="plus">+ 1 min</button><button id="begin">Desde el inicio</button></div></div>',
+            );
+            video.after(controls);
+            slider = $('#timeline');
+            slider.max = r.duration || Math.max(7200, r.start + 3600);
+            const jump = (t) => {
+              const dest = Math.max(0, Math.min(r.duration ? r.duration - 1 : 86400, Math.round(t)));
+              const local = dest - r.offset;
+              for (let i = 0; i < video.seekable.length; i++) {
+                if (local >= video.seekable.start(i) && local < video.seekable.end(i)) {
+                  video.currentTime = local;
+                  return;
+                }
+              }
+              play(d, id, s, dest, Number($('#subs').value));
+            };
+            slider.oninput = () => {
+              dragging = true;
+              $('#time').textContent = 'Ir a ' + clock(slider.value);
+            };
+            slider.onchange = () => {
+              dragging = false;
+              jump(Number(slider.value));
+            };
+            slider.onpointercancel = () => {
+              dragging = false;
+            };
+            $('#minus').onclick = () => jump(position() - 60);
+            $('#plus').onclick = () => jump(position() + 60);
+            $('#begin').onclick = () => jump(0);
+          }
+          function refreshTime() {
+            if (!slider || dragging) return;
+            slider.value = position();
+            $('#time').textContent =
+              'Ir a otro momento · ' + clock(position()) + (r.duration ? ' / ' + clock(r.duration) : '');
+          }
+          refreshTime();
+          video.ontimeupdate = () => {
+            refreshTime();
+            if (Math.abs(position() - saved) >= 10) save();
+          };
+          video.src = url.href;
+          const subSel = $('#subs');
+          (r.subtitles || []).forEach((sub, i) => subSel.add(new Option(sub.label || sub.lang, i)));
+          let subToken = 0;
+          async function setSub(i) {
+            const token = ++subToken;
+            video.querySelectorAll('track').forEach((t) => t.remove());
+            if (i < 0) return;
+            try {
+              const sub = r.subtitles[i];
+              const u = new URL(sub.url, location.origin);
+              const path = u.pathname + u.search;
+              const res = await fetch(path);
+              if (!res.ok) throw Error('Subtítulo no disponible');
+              const body = await res.text();
+              if (p !== playGeneration || token !== subToken) return;
+              let t = document.createElement('track');
+              t.kind = 'subtitles';
+              t.label = sub.label;
+              t.srclang = sub.lang === 'spa' ? 'es' : sub.lang === 'eng' ? 'en' : sub.lang;
+              const object = URL.createObjectURL(new Blob([toVtt(body)], { type: 'text/vtt' }));
+              subtitleUrls.push(object);
+              t.src = object;
+              t.default = true;
+              video.append(t);
+              t.track.mode = 'showing';
+            } catch (e) {
+              notify(e.message);
+            }
+          }
+          subSel.onchange = () => setSub(Number(subSel.value));
+          const selected = track ?? r.subtitleDefault;
+          if (selected >= 0 && r.subtitles[selected]) {
+            subSel.value = String(selected);
+            setSub(selected);
+          }
+          start();
+        } catch (e) {
+          if (p === playGeneration) {
+            $('#playerState').innerHTML = fail(e);
+            cleanup();
+          }
+        }
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) savePlayback?.();
+        else if (!hosted && tab === 'home' && !overlay.classList.contains('open') &&
+          !$('#resumeOptions').open && main.querySelector('section') && !$('#pair')) refreshContinue();
+      });
+      window.addEventListener('pagehide', () => {
+        savePlayback?.();
+        if (activeHash)
+          fetch('/api/stop?' + new URLSearchParams(stopParams()), { keepalive: true }).catch(() => {});
+      });
+      if (hosted) {
+        launcher();
+      } else {
+        api('ping')
+          .then(() => connected(true))
+          .catch(() => connected(false));
+        render();
+      }
+    </script>
+  </body>
+</html>

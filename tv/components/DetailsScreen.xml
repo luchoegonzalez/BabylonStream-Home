@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Ficha de una película o serie. -->
+<component name="DetailsScreen" extends="Group">
+    <interface>
+        <field id="data" type="assocarray" onChange="onData" />
+        <field id="inList" type="boolean" onChange="onInList" />
+        <field id="action" type="assocarray" alwaysNotify="true" />
+        <field id="active" type="boolean" value="true" />
+        <function name="takeFocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/DetailsScreen.brs" />
+    <children>
+        <Poster id="background" width="1920" height="1080" loadDisplayMode="scaleToZoom" opacity="0.56" />
+        <Rectangle width="1920" height="1080" color="0x090908A0" />
+        <Rectangle translation="[86,106]" width="408" height="608" color="0xAD884AFF" />
+        <Poster translation="[174,780]" width="230" height="125" uri="pkg:/images/wordmark.png" />
+        <Poster id="poster" translation="[90,110]" width="400" height="600" loadDisplayMode="scaleToZoom" />
+        <Label id="title" translation="[560,100]" width="1270" wrap="true" maxLines="2" color="0xFFFFFFFF" font="font:LargeBoldSystemFont" />
+        <Label id="info" translation="[560,215]" width="1270" color="0xE1C887FF" font="font:SmallSystemFont" />
+        <Label id="description" translation="[560,270]" width="1270" height="320" wrap="true" maxLines="8" lineSpacing="4" color="0xEFE6D7FF" font="font:SmallSystemFont" />
+        <LabelList
+            id="list"
+            translation="[560,620]"
+            itemSize="[890,62]"
+            numRows="6"
+            vertFocusAnimationStyle="floatingFocus"
+            color="0xF4E9D4FF"
+            focusedColor="0x090908FF"
+            focusBitmapBlendColor="0xFFD262FF" />
+    </children>
+</component>

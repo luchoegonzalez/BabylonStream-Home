@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Lista de torrents disponibles para un título. Tecla *: cambiar el orden. -->
+<component name="StreamsScreen" extends="Group">
+    <interface>
+        <field id="data" type="assocarray" onChange="onData" />
+        <field id="action" type="assocarray" alwaysNotify="true" />
+        <field id="active" type="boolean" value="true" />
+        <function name="takeFocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/StreamsScreen.brs" />
+    <children>
+        <Poster translation="[90,48]" width="154" height="84" uri="pkg:/images/wordmark.png" loadDisplayMode="scaleToFit" />
+        <Poster translation="[90,218]" width="1740" height="16" uri="pkg:/images/rule.png" />
+        <Label id="heading" translation="[300,62]" width="1530" height="60" vertAlign="center" color="0xFFF3D9FF" font="font:LargeBoldSystemFont" />
+        <Label id="sort" translation="[90,177]" width="1740" color="0xFFD262FF" font="font:SmallSystemFont" />
+        <Label translation="[90,218]" width="1740" color="0xBEB3A1FF" font="font:SmallestSystemFont" text="Calidad   ·   Tamaño   ·   Disponibilidad   ·   Velocidad   ·   Idioma   ·   Fuente" />
+        <LabelList
+            id="list"
+            translation="[90,272]"
+            itemSize="[1740,58]"
+            numRows="11"
+            vertFocusAnimationStyle="floatingFocus"
+            font="font:SmallSystemFont"
+            focusedFont="font:SmallBoldSystemFont"
+            color="0xF4E9D4FF"
+            focusedColor="0x090908FF"
+            focusBitmapBlendColor="0xFFD262FF" />
+        <Rectangle translation="[0,938]" width="1920" height="120" color="0x201A12FF" />
+        <Label id="file" translation="[90,955]" width="1740" height="70" wrap="true" maxLines="2" color="0xE1C887FF" font="font:SmallestSystemFont" />
+    </children>
+</component>

@@ -1,0 +1,24 @@
+{
+  "name": "babylonstream-server",
+  "version": "1.0.0",
+  "description": "Puente entre el televisor y torrents: catálogo, streaming y conversión con ffmpeg",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "torrent-stream": "^1.2.1"
+  },
+  "overrides": {
+    "torrent-stream": {
+      "mkdirp": "0.5.6",
+      "parse-torrent": "9.1.5"
+    },
+    "ws": "8.23.4"
+  }
+}

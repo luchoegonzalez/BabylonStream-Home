@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Hace un GET al servidor en segundo plano (el televisor no permite red en el hilo de la interfaz). -->
+<component name="ApiTask" extends="Task">
+    <interface>
+        <field id="pairCode" type="string" />
+        <field id="removeProgress" type="boolean" value="false" />
+        <field id="url" type="string" />
+        <field id="reqId" type="integer" />
+        <field id="timeoutMs" type="integer" value="300000" />
+        <field id="response" type="assocarray" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/ApiTask.brs" />
+</component>

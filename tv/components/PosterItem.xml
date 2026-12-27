@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<component name="PosterItem" extends="Group">
+    <interface>
+        <field id="itemContent" type="node" onChange="onContent" />
+        <field id="focusPercent" type="float" onChange="onFocus" />
+        <field id="rowHasFocus" type="boolean" onChange="onFocus" />
+        <field id="rowListHasFocus" type="boolean" onChange="onFocus" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/PosterItem.brs" />
+    <children>
+        <Rectangle id="frame" width="212" height="318" color="0x2B2318FF" />
+        <Label id="placeholder" translation="[12,12]" width="188" height="294" wrap="true" horizAlign="center" vertAlign="center" color="0xD8BF8CFF" font="font:MediumBoldSystemFont" />
+        <Poster id="poster" translation="[4,4]" width="204" height="310" loadDisplayMode="scaleToZoom" />
+        <Group id="progress" translation="[4,305]" visible="false">
+            <Rectangle width="204" height="9" color="0x12100DEC" />
+            <Rectangle id="elapsed" height="9" color="0xFFD262FF" />
+        </Group>
+    </children>
+</component>

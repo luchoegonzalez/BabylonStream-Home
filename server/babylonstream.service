@@ -1,0 +1,19 @@
+[Unit]
+Description=BabylonStream (puente de torrents para el televisor)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__USER__
+WorkingDirectory=__DIR__
+ExecStart=/usr/bin/node __DIR__/server.js
+Restart=always
+RestartSec=5
+# Con 2 GB de RAM: si Node se pasa de 700 MB, se reinicia en vez de colgar la notebook.
+Environment=NODE_OPTIONS=--max-old-space-size=384
+MemoryMax=700M
+Nice=5
+
+[Install]
+WantedBy=multi-user.target

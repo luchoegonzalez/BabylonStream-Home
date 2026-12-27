@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Filas de pósters. Se usa para el inicio y para los resultados de búsqueda. -->
+<component name="HomeScreen" extends="Group">
+    <interface>
+        <field id="data" type="assocarray" alwaysNotify="true" onChange="onData" />
+        <field id="heading" type="string" />
+        <!-- "home", "watchlist" o "search": sirve para saber qué refrescar al volver. -->
+        <field id="source" type="string" value="" />
+        <field id="action" type="assocarray" alwaysNotify="true" />
+        <field id="active" type="boolean" value="true" />
+        <function name="takeFocus" />
+        <function name="goToStart" />
+        <function name="updateContinue" />
+    </interface>
+    <script type="text/brightscript" uri="pkg:/components/HomeScreen.brs" />
+    <children>
+        <Poster translation="[90,48]" width="154" height="84" uri="pkg:/images/wordmark.png" loadDisplayMode="scaleToFit" />
+        <Poster translation="[90,145]" width="1740" height="16" uri="pkg:/images/rule.png" />
+        <Group id="menu" focusable="true" translation="[304,60]" />
+        <Label id="shortcut" translation="[1480,72]" width="350" horizAlign="right" color="0xE1C887FF" font="font:SmallSystemFont" text="*   Buscar" />
+        <Label id="selection" translation="[90,966]" width="1740" height="64" color="0xFFD262FF" font="font:MediumBoldSystemFont" />
+        <RowList
+            id="rows"
+            translation="[90,181]"
+            itemComponentName="PosterItem"
+            numRows="2"
+            itemSize="[1740,378]"
+            itemSpacing="[0,20]"
+            rowItemSize="[[212,322]]"
+            rowItemSpacing="[[39,0]]"
+            showRowLabel="[true]"
+            rowLabelOffset="[[0,14]]"
+            rowLabelColor="0xFFE6ADFF"
+            rowLabelFont="font:MediumBoldSystemFont"
+            rowFocusAnimationStyle="floatingFocus"
+            vertFocusAnimationStyle="floatingFocus"
+            focusBitmapBlendColor="0xFFD262FF" />
+    </children>
+</component>
